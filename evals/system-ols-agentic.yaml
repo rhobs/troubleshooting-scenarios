@@ -1,16 +1,14 @@
-logging:
-  source_level: ERROR
-
 core:
   max_threads: 1
   fail_on_invalid_data: true
-  skip_on_failure: false
+  skip_on_failure: true
   cache_enabled: false
 
 llm_pool:
   defaults:
     parameters:
-      max_completion_tokens: 1000
+      max_completion_tokens: 2000
+    num_retries: 2
   models:
     judge:
       provider: openai
@@ -23,8 +21,18 @@ metrics_metadata:
   turn_level:
     "custom:openshift_agentic_run_status":
       threshold: 1.0
+      description: "Deterministic CR status validation; phase and condition checks"
+      default: true
     "custom:openshift_agentic_run_evaluation_correctness":
       threshold: 0.75
+      description: "LLM judge of agentic run workflow quality check against expected outcome"
+      default: true
+
+quality_score:
+  metrics:
+    - "custom:openshift_agentic_run_evaluation_correctness"
+    - "custom:openshift_agentic_run_status"
+  default: true
 
 agents:
   enabled: true
@@ -123,8 +131,28 @@ agents:
 storage:
   - type: file
     output_dir: ./eval_output
-    summary_config_sections: [llm_pool, judge_panel]
-    enabled_outputs: [csv, json]
+    summary_config_sections: [llm_pool, judge_panel, agents]
+    enabled_outputs: [csv, json, txt]
+
+visualization:
+  figsize: [12, 8]
+  dpi: 300
+  enabled_graphs:
+    - "pass_rates"
+    - "score_distribution"
+    - "conversation_heatmap"
+    - "status_breakdown"
 
 environment:
   LITELLM_LOG: ERROR
+  DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+  DEEPEVAL_DISABLE_PROGRESS_BAR: "YES"
+
+logging:
+  source_level: DEBUG
+  package_level: ERROR
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  show_timestamps: true
+  package_overrides:
+    LiteLLM: WARNING
+    DeepEval: WARNING

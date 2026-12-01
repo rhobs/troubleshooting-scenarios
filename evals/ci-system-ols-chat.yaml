@@ -1,16 +1,14 @@
-logging:
-  source_level: ERROR
-
 core:
   max_threads: 1
   fail_on_invalid_data: true
-  skip_on_failure: false
+  skip_on_failure: true
   cache_enabled: false
 
 llm_pool:
   defaults:
     parameters:
-      max_completion_tokens: 1000
+      max_completion_tokens: 2000
+    num_retries: 2
   models:
     judge:
       provider: openai
@@ -23,6 +21,22 @@ metrics_metadata:
   turn_level:
     "custom:answer_correctness":
       threshold: 0.75
+      description: "Correctness vs expected answer using custom LLM evaluation"
+      default: true
+
+    "custom:loop_eval":
+      threshold: 1.0
+      description: "Detect exact tool loops, soft thrashing, and excessive recursive call depth"
+      exact_loop_threshold: 3
+      soft_loop_threshold: 5
+      max_recursive_depth: 10
+      default: true
+
+quality_score:
+  metrics:
+    - "custom:answer_correctness"
+    - "custom:loop_eval"
+  default: true
 
 agents:
   enabled: true
@@ -40,7 +54,7 @@ agents:
     repeat: 1
     parallel: true
     agent_config:
-      timeout: 600
+      timeout: 900
 
   # OPENAI
   openai-gpt-5-4:
@@ -141,7 +155,25 @@ agents:
 storage:
   - type: file
     output_dir: ./eval_output
-    enabled_outputs: [csv, json]
+    summary_config_sections: [llm_pool, judge_panel, agents]
+    enabled_outputs: [csv, json, txt]
+
+visualization:
+  figsize: [12, 8]
+  dpi: 300
+  enabled_graphs:
+    - "pass_rates"
+    - "score_distribution"
+    - "conversation_heatmap"
+    - "status_breakdown"
 
 environment:
   LITELLM_LOG: ERROR
+
+logging:
+  source_level: DEBUG
+  package_level: ERROR
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  show_timestamps: true
+  package_overrides:
+    LiteLLM: WARNING

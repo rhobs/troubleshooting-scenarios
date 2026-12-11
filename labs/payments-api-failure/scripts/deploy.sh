@@ -48,6 +48,8 @@ kind: PrometheusRule
 metadata:
   name: payment-alerts-warning
   namespace: payments
+  labels:
+    openshift.io/prometheus-rule-evaluation-scope: leaf-prometheus
 spec:
   groups:
     - name: payments.business.warning

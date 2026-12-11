@@ -32,6 +32,8 @@ kind: PrometheusRule
 metadata:
   name: shared-services-alerts
   namespace: shared-services
+  labels:
+    openshift.io/prometheus-rule-evaluation-scope: leaf-prometheus
 spec:
   groups:
     - name: shared-services.workloads

@@ -161,11 +161,7 @@ storage:
 visualization:
   figsize: [12, 8]
   dpi: 300
-  enabled_graphs:
-    - "pass_rates"
-    - "score_distribution"
-    - "conversation_heatmap"
-    - "status_breakdown"
+  enabled_graphs: []
 
 environment:
   LITELLM_LOG: ERROR

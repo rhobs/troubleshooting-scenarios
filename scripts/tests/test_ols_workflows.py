@@ -1257,7 +1257,7 @@ def test_setup_can_skip_operator_install(
     workspace, service, existing_config, skip_install, server_state, rollout_status,
 ):
     root = workspace
-    for name in ("setup-ols-chat.sh", "build-ols-chat-config.py"):
+    for name in ("setup-ols-chat.sh", "build-ols-chat-config.py", "ols_chat_image.py"):
         shutil.copy(ROOT / "scripts" / name, root / "scripts" / name)
     executable(root / "scripts/setup-venv.sh", "#!/bin/bash\nexit 0\n")
     config_path = root / "system.yaml"
@@ -1280,9 +1280,18 @@ import yaml
 
 root = Path(os.environ["CHAT_SETUP_ROOT"])
 args = sys.argv[1:]
+if args[:2] == ["-n", "openshift-lightspeed"]:
+    args = args[2:]
 with (root / "oc.log").open("a") as log:
     log.write(json.dumps(args) + "\n")
-if args[0] == "apply":
+service = {"name": "lightspeed-service-api", "image": "example.org/chat:test"}
+if args[:2] == ["get", "deployment/lightspeed-app-server"]:
+    print(json.dumps({"spec": {"template": {"spec": {"containers": [service]}}}}))
+elif args[:2] == ["get", "deployment/lightspeed-operator-controller-manager"]:
+    print(json.dumps({"metadata": {"labels": {"olm.owner": "test-csv"}}}))
+elif args[:2] == ["get", "csv/test-csv"]:
+    print(json.dumps({"spec": {"relatedImages": [service]}}))
+elif args[0] == "apply":
     resource = yaml.safe_load(sys.stdin)
     with (root / "resources.jsonl").open("a") as log:
         log.write(json.dumps(resource) + "\n")
@@ -1361,7 +1370,11 @@ elif args[0] != "wait":
     assert any(command[0] == "wait" and "subscription/lightspeed-operator" in command
                for command in commands) == ("Subscription" in kinds)
     if service == "chat":
-        assert commands[-1][:2] == ["rollout", "status"]
+        if rollout_status == 0:
+            assert "example.org/chat:test (default)" in result.stdout
+            assert commands[-1][:2] == ["get", "csv/test-csv"]
+        else:
+            assert commands[-1][:2] == ["rollout", "status"]
         assert any(command[:2] == ["patch", "olsconfig"] for command in commands) == existing_config
         config = next(resource for resource in resources if resource["kind"] == "OLSConfig")
         assert config["spec"]["ols"] == {"defaultProvider": "openai", "defaultModel": "test-model"}

@@ -19,6 +19,28 @@ make cleanup-scenario SCENARIO=blocked_deployment
 For a single scenario without group dependencies, you can also run its
 `setup.sh` and `cleanup.sh` from the scenario directory.
 
+## Compare Chat images
+
+From the repository root, follow the [Chat setup guide](../README.md#ols-chat)
+to configure credentials. Run the same scenario with each image:
+
+```bash
+make setup-ols-chat IMAGE=quay.io/example/lightspeed-service:test-1
+make eval-ols-chat SCENARIO=crashlooping_pod_alert
+make setup-ols-chat IMAGE=default
+make eval-ols-chat SCENARIO=crashlooping_pod_alert
+```
+
+Only the setup target changes the image. Running `make setup-ols-chat`
+without `IMAGE` keeps the current image. Check the `image:` line in the
+setup and evaluation summaries. For example:
+
+```text
+image:      quay.io/example/lightspeed-service:test-1 (custom)
+```
+
+`PREVIEW=1` shows the scenario selection without checking the cluster image.
+
 ## Running automated evals
 
 Follow the [root README](../README.md) to set up OLS Agentic or OLS Chat.
@@ -226,6 +248,18 @@ and their result CRs, matched by parent UID.
 
 Runners save Markdown reports to `evals/results/<session>/report.md`,
 in the same directory as the session results and system config.
+
+Chat saves the deployment image at the start of each run in
+`<session>/ols-chat-image.txt`. The report reads this file when you
+regenerate it, even if the cluster now uses another image. Older sessions
+without this file omit the image field. A tag records the deployment
+setting and can point to a different build later. Use a digest for an
+exact build reference.
+
+The label `(custom)` means the image differs from the operator default.
+`(operator default unknown)` means the comparison was unavailable.
+If the deployment image could not be read, the runner records `unknown`.
+
 Use `NOTE` to describe the purpose of a run. It works for both eval targets:
 
 ```bash

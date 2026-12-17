@@ -74,6 +74,9 @@ fi
 read -ra AGENTS <<< "$("$PYTHON" -c "import yaml; c=yaml.safe_load(open('$SYSTEM_CONFIG')); print(' '.join(c.get('agents',{}).get('default',{}).get('agent',[])))")"
 REPEAT="$("$PYTHON" -c "import yaml; c=yaml.safe_load(open('$SYSTEM_CONFIG')); print(c.get('agents',{}).get('default',{}).get('repeat',1))")"
 
+image="$("$PYTHON" "$SCRIPT_DIR/ols_chat_image.py")" || image=unknown
+printf '%s\n' "$image" > "$EVAL_DIR/ols-chat-image.txt"
+printf 'image:      %s\n' "$image"
 bash "$SCRIPT_DIR/show-eval-summary.sh" \
   --python "$PYTHON" \
   --system-config "$SYSTEM_CONFIG" \

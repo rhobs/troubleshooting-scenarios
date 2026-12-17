@@ -45,11 +45,19 @@ The root Makefile has all targets. Run `make help` for the full list.
 make tools              # Install local lint tools in .tools/
 make lint               # Install tools if needed, then run all linters
 make setup-ols-agentic  # Install venv + OLS + Agentic RBAC + sync Agent CRs
-make setup-ols-chat  # Install venv + OLS chat
+make setup-ols-chat  # Install venv + OLS Chat and keep the current image
+make setup-ols-chat IMAGE=quay.io/example/lightspeed-service:test-1
+make setup-ols-chat IMAGE=default  # Restore the installed operator's image
 make eval-ols-agentic TAG=investigation # Run OLS agentic investigation cases
 make eval-ols-chat TAG=investigation # Run OLS chat investigation cases
 make cleanup-ols-chat # Remove venv + OLS chat
 ```
+
+For Chat image changes, use `scripts/ols_chat_image.py` through setup.
+It updates `--service-image` in the owning OLM CSV. The operator manages
+the app server Deployment. Read the default from the CSV's
+`spec.relatedImages` entry named `lightspeed-service-api`. See the
+[image options](README.md#choose-the-chat-api-image).
 
 Agentic setup grants `cluster-reader` and `cluster-monitoring-view` to
 `lightspeed-agent`, and `cluster-admin` to the controller service account
@@ -75,6 +83,7 @@ Paths below are relative to the session directory:
 | Path | What to read |
 |------|--------------|
 | `report.md` | Overview of scenarios, agents, scores, responses, and errors. Updated during the session. |
+| `ols-chat-image.txt` | Chat deployment image and comparison with the operator default at session start. Use this saved value when reviewing a past run. |
 | `progress.json` | Selected scenarios, agents, repeat count, setup mode, run states, failure details, and session exit code. |
 | `system-ols-agentic.yaml` or `system-ols-chat.yaml` | Config saved for this session: models, judges, repeats, parallel setting, and metric thresholds. |
 | `scenarios/<scenario>/evals-ols-*.yaml` | Saved eval definitions used by the session, including expected behavior and status checks. Group paths are kept. |

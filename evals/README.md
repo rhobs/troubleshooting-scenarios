@@ -249,8 +249,10 @@ and their result CRs, matched by parent UID.
 Runners save Markdown reports to `evals/results/<session>/report.md`,
 in the same directory as the session results and system config.
 
-Chat saves the deployment image at the start of each run in
-`<session>/ols-chat-image.txt`. The report reads this file when you
+Chat saves the deployment image once at the start of each session in
+`<session>/ols-chat-image.txt`. If the image changes during the session,
+later runs may use a different image. The report still shows the image
+from the start of the session. It reads this file when you
 regenerate it, even if the cluster now uses another image. Older sessions
 without this file omit the image field. A tag records the deployment
 setting and can point to a different build later. Use a digest for an

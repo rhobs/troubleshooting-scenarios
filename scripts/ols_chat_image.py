@@ -9,9 +9,9 @@ OPERATOR = "lightspeed-operator-controller-manager"
 SERVICE = "lightspeed-service-api"
 
 
-def oc(*args: str) -> str:
+def oc(*args: str, timeout: int = 30) -> str:
     return subprocess.check_output(
-        ["oc", "-n", "openshift-lightspeed", *args], text=True
+        ["oc", "-n", "openshift-lightspeed", *args], text=True, timeout=timeout
     ).strip()
 
 
@@ -63,7 +63,7 @@ def deploy(image: str) -> None:
     if patch:
         print(oc("patch", resource, "--type=json", "-p", json.dumps(patch)))
     selector = f'{{.spec.template.spec.containers[?(@.name=="{SERVICE}")].image}}'
-    print(oc("wait", APP, f"--for=jsonpath={selector}={image}", "--timeout=480s"))
+    print(oc("wait", APP, f"--for=jsonpath={selector}={image}", "--timeout=480s", timeout=510))
 
 
 def describe() -> str:
@@ -71,7 +71,7 @@ def describe() -> str:
     image = next(c["image"] for c in containers if c["name"] == SERVICE)
     try:
         default = default_image(get(operator_csv()))
-    except (KeyError, ValueError, StopIteration, subprocess.CalledProcessError):
+    except (KeyError, ValueError, StopIteration, subprocess.SubprocessError):
         return image + " (operator default unknown)"
     return image + (" (default)" if image == default else " (custom)")
 
@@ -82,5 +82,5 @@ if __name__ == "__main__":
             deploy(sys.argv[1])
         else:
             print(describe())
-    except (KeyError, ValueError, StopIteration, subprocess.CalledProcessError) as error:
+    except (KeyError, ValueError, StopIteration, subprocess.SubprocessError) as error:
         sys.exit(f"ERROR: Cannot read or update the OLS Chat image: {error}")

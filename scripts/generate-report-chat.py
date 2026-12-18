@@ -483,6 +483,11 @@ def generate_report(eval_dir: Path, parallel_runs: str | None = None) -> str:
     ))
     lines.append("")
 
+    image_file = eval_dir / "ols-chat-image.txt"
+    if image_file.is_file():
+        lines.append(f"**Image:** {image_file.read_text().strip()}")
+        lines.append("")
+
     if progress_line := format_progress(progress):
         lines.append(progress_line)
         lines.append("")

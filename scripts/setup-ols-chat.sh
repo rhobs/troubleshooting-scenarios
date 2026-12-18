@@ -84,6 +84,12 @@ if ! $ols_installed; then
     elapsed=$((elapsed + 5))
   done
 fi
+if [ -n "${IMAGE:-}" ]; then
+  echo "==> Setting OLS Chat image to $IMAGE..."
+  "$PYTHON" "$SCRIPT_DIR/ols_chat_image.py" "$IMAGE"
+fi
 echo "==> Waiting for rollout..."
 oc rollout status deployment/lightspeed-app-server -n openshift-lightspeed --timeout=480s
+image="$("$PYTHON" "$SCRIPT_DIR/ols_chat_image.py")"
+printf 'image:      %s\n' "$image"
 echo "==> OLS installed and ready in openshift-lightspeed."

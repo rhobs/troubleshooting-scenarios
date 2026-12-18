@@ -162,6 +162,8 @@ the two setup targets in either order.
 
 ```bash
 make setup-ols-chat
+make setup-ols-chat IMAGE=default # restore the official image from the operator CSV
+make setup-ols-chat IMAGE=quay.io/example/lightspeed-service:test-1
 make setup-ols-chat SKIP_OLS_INSTALL=1 # use an existing operator
 make eval-ols-chat TAG=investigation                       # run investigation cases
 make eval-ols-chat SCENARIO=crashlooping_pod_alert         # one scenario
@@ -169,6 +171,33 @@ make eval-ols-chat TAG=alert                               # filter by tag
 make eval-ols-chat TAG=alert PREVIEW=1                     # preview matched scenarios
 make eval-ols-chat TAG=difficulty_medium PREVIEW=1         # preview medium cases
 ```
+
+#### Choose the Chat API image
+
+| Setup option | Effect |
+|---|---|
+| Omit `IMAGE` | Keep the current image, including any custom image. |
+| `IMAGE=quay.io/example/lightspeed-service:test-1` | Deploy the specified build. Use a new tag or digest for each build. |
+| `IMAGE=default` | Restore the official image for the installed operator version. |
+
+To change the image, you need an operator installed through Operator Lifecycle
+Manager (OLM) and permission to patch its ClusterServiceVersion (CSV).
+Setup updates the operator's `--service-image` argument and waits for
+`lightspeed-app-server` to use the requested image and finish its rollout.
+The change affects all Chat users on the cluster. An operator upgrade can
+reset it.
+
+For `IMAGE=default`, setup reads `lightspeed-service-api` from
+`spec.relatedImages` in the CSV. If this entry is missing, setup stops
+without changing the image. If a custom image causes `ImagePullBackOff`,
+check the tag and the cluster's pull access. To restore the official image
+on an existing OLM install, run
+`make setup-ols-chat SKIP_OLS_INSTALL=1 IMAGE=default`.
+
+Setup and evaluation show the deployment image and compare it with the
+default in the operator CSV. Each Chat evaluation saves this information
+in `ols-chat-image.txt` and includes it in `report.md`. If the CSV is not
+available, the summary marks the default as unknown.
 
 `SKIP_OLS_INSTALL=1` skips operator installation, including Namespace,
 OperatorGroup, and Subscription creation. The operator and the

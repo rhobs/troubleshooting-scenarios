@@ -290,7 +290,7 @@ help: ## Show available targets
 	@echo "Setup:"
 	@echo "  setup-scenario       Deploy selected scenario(s) in the cluster"
 	@echo "  setup-ols-agentic    Install venv and OLS, configure agentic"
-	@echo "  setup-ols-chat    Install venv and OLS, configure chat"
+	@echo "  setup-ols-chat    Install venv and OLS, configure chat (optional IMAGE=quay.io/org/service:tag or IMAGE=default)"
 	@echo ""
 	@echo "Evals:"
 	@echo "  eval-ols-agentic     Run OLS agentic scenarios"

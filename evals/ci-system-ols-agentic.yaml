@@ -38,13 +38,14 @@ agents:
   enabled: true
   default:
     agent:
-      # - openai-gpt-6-luna
+      - openai-gpt-6-luna
       # - openai-gpt-5-6-terra
-      # - openai-gpt-6.1-sol
-      # - openai-gpt-6-astra
-      # - google-gemini-3.5-flash-lite
-      # - google-gemini-3-7-flash
-      - google-gemini-3-8-flash
+      # - openai-gpt-6-1-sol
+      # - openai-gpt-6-2-astra
+      # - google-gemini-3-8-flash
+      # - google-gemini-4-helium
+      # - google-gemini-4-neon
+      # - google-gemini-4-carbon
       # - anthropic-opus-4-6
       # - anthropic-sonnet-5-5
       # - anthropic-opus-5-5
@@ -66,33 +67,38 @@ agents:
     type: openshift_agentic_run
     namespace: openshift-lightspeed
     agent_ref: openai-gpt-5.6-terra
-  openai-gpt-6.1-sol:
+  openai-gpt-6-1-sol:
     description: "openai|gpt-6.1-sol"
     type: openshift_agentic_run
     namespace: openshift-lightspeed
     agent_ref: openai-gpt-6.1-sol
-  openai-gpt-6-astra:
-    description: "openai|gpt-6-astra"
+  openai-gpt-6-2-astra:
+    description: "openai|gpt-6.2-astra"
     type: openshift_agentic_run
     namespace: openshift-lightspeed
-    agent_ref: openai-gpt-6-astra
+    agent_ref: openai-gpt-6.2-astra
 
   # GOOGLE
-  google-gemini-3.5-flash-lite:
-    description: "vertex-google|gemini-3.5-flash-lite"
-    type: openshift_agentic_run
-    namespace: openshift-lightspeed
-    agent_ref: google-gemini-3-5-flash-lite
-  google-gemini-3-7-flash:
-    description: "vertex-google|gemini-3.7-flash"
-    type: openshift_agentic_run
-    namespace: openshift-lightspeed
-    agent_ref: google-gemini-3-7-flash
   google-gemini-3-8-flash:
-    description: "vertex-google|gemini-3.8-flash"
+    description: "vertex-google|publishers/google/models/gemini-3.8-flash"
     type: openshift_agentic_run
     namespace: openshift-lightspeed
     agent_ref: google-gemini-3-8-flash
+  google-gemini-4-helium:
+    description: "vertex-google|publishers/google/models/gemini-helium"
+    type: openshift_agentic_run
+    namespace: openshift-lightspeed
+    agent_ref: google-gemini-4-helium
+  google-gemini-4-neon:
+    description: "vertex-google|publishers/google/models/gemini-4-neon"
+    type: openshift_agentic_run
+    namespace: openshift-lightspeed
+    agent_ref: google-gemini-4-neon
+  google-gemini-4-carbon:
+    description: "vertex-google|publishers/google/models/gemini-4-carbon"
+    type: openshift_agentic_run
+    namespace: openshift-lightspeed
+    agent_ref: google-gemini-4-carbon
 
   # ANTHROPIC
   anthropic-opus-4-6:

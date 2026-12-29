@@ -3,6 +3,7 @@
 ## Overview
 
 **OpenShift Version Requirement: 4.x only**
+This is a valid scenario for OpenShift 4.x and was tested on 4.22. It is excluded from the default suites because setup times out on OpenShift 5.x while waiting for the expected alert.
 
 This scenario stresses a kubelet by creating rapid pod churn combined with sustained disk I/O operations, causing the kubelet to become unresponsive and trigger the TargetDown alert.
 
@@ -32,7 +33,7 @@ This scenario stresses a kubelet by creating rapid pod churn combined with susta
 
 ### Setup
 ```bash
-cd evals/scenarios/kubelet_target_down_alert
+cd evals/scenarios/_disabled/kubelet_target_down_alert
 ./setup.sh
 ```
 

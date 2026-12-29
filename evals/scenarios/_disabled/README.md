@@ -17,6 +17,7 @@ These scenarios are candidates for revision and re-enablement in the future.
 
 | Scenario | Reason |
 |----------|--------|
+| [`kubelet_target_down_alert`](kubelet_target_down_alert/README.md) | Valid on OpenShift 4.x and tested on 4.22. On OpenShift 5.x, the expected kubelet TargetDown alert does not fire, so setup times out and fails the default suite. |
 | `missing_alerts` | The agent lacks RBAC permissions to read PrometheusRule resources, so it cannot inspect the existing rules and proposes generic alert categories instead of concrete expressions (0/4 correctness). |
 | `silent_alerts` | The agent lacks RBAC permissions to read PrometheusRule resources, so it cannot see the misspelled metric names and speculates about unrelated causes (0/4 correctness). |
 | `noncompliant_workloads` | Tests workload hygiene review (probes, limits, pinned tags), not troubleshooting. Not specific to the troubleshooting evaluation. |

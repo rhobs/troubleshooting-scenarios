@@ -91,7 +91,6 @@ _ALL_OLS_AGENTIC := \
 	imagepull_missing \
 	imagepull_private \
 	inactive_deployment \
-	kubelet_target_down_alert \
 	missing_configmap \
 	missing_pvc \
 	missing_secret_key \
@@ -127,7 +126,6 @@ _ALL_OLS_CHAT := \
 	kiali-ossm/diagnose_bookinfo_fault_injection \
 	kiali-ossm/diagnose_bookinfo_routing \
 	kiali-ossm/troubleshoot_latency_trace \
-	kubelet_target_down_alert \
 	kubevirt/vm_crashloop \
 	kubevirt/vm_migration_failure \
 	kubevirt/vm_storage_failure \

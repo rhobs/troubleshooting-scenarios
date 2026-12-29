@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCENARIO_DIR="$(cd "$(dirname "$0")" && pwd)"
-SCRIPT_DIR="$(cd "$SCENARIO_DIR/../../../scripts" && pwd)"
+SCRIPT_DIR="$(cd "$SCENARIO_DIR/../../../../scripts" && pwd)"
 # shellcheck source=scripts/scenario-namespace.sh
 source "$SCRIPT_DIR/scenario-namespace.sh"
 FIXTURE_DIR="$SCENARIO_DIR/fixtures"

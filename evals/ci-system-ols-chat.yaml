@@ -42,12 +42,14 @@ agents:
   enabled: true
   default:
     agent:
-      # - openai-gpt-6-luna
+      - openai-gpt-6-luna
       # - openai-gpt-5-6-terra
       # - openai-gpt-6-1-sol
-      # - google-gemini-3-5-flash-lite
-      # - google-gemini-3-7-flash
-      - google-gemini-3-8-flash
+      # - openai-gpt-6-2-astra
+      # - google-gemini-3-8-flash
+      # - google-gemini-4-helium
+      # - google-gemini-4-neon
+      # - google-gemini-4-carbon
       # - anthropic-opus-4-6
       # - anthropic-sonnet-5-5
       # - anthropic-opus-5-5
@@ -57,15 +59,6 @@ agents:
       timeout: 900
 
   # OPENAI
-  openai-gpt-5-4:
-    description: "openai|gpt-5-4"
-    type: http_api
-    api_base: https://localhost:8443
-    endpoint_type: query
-    provider: openai
-    model: gpt-5.4
-    extra_request_params:
-      mode: troubleshooting
   openai-gpt-6-luna:
     description: "openai|gpt-6-luna"
     type: http_api
@@ -85,7 +78,7 @@ agents:
     extra_request_params:
       mode: troubleshooting
   openai-gpt-6-1-sol:
-    description: "openai|gpt-6-1-sol"
+    description: "openai|gpt-6.1-sol"
     type: http_api
     api_base: https://localhost:8443
     endpoint_type: query
@@ -93,26 +86,17 @@ agents:
     model: gpt-6.1-sol
     extra_request_params:
       mode: troubleshooting
+  openai-gpt-6-2-astra:
+    description: "openai|gpt-6.2-astra"
+    type: http_api
+    api_base: https://localhost:8443
+    endpoint_type: query
+    provider: openai
+    model: gpt-6.2-astra
+    extra_request_params:
+      mode: troubleshooting
 
   # GOOGLE
-  google-gemini-3-5-flash-lite:
-    description: "google|gemini-3.5-flash-lite"
-    type: http_api
-    api_base: https://localhost:8443
-    endpoint_type: query
-    provider: google
-    model: gemini-3.5-flash-lite
-    extra_request_params:
-      mode: troubleshooting
-  google-gemini-3-7-flash:
-    description: "google|gemini-3.7-flash"
-    type: http_api
-    api_base: https://localhost:8443
-    endpoint_type: query
-    provider: google
-    model: gemini-3.7-flash
-    extra_request_params:
-      mode: troubleshooting
   google-gemini-3-8-flash:
     description: "google|gemini-3.8-flash"
     type: http_api
@@ -120,6 +104,33 @@ agents:
     endpoint_type: query
     provider: google
     model: gemini-3.8-flash
+    extra_request_params:
+      mode: troubleshooting
+  google-gemini-4-helium:
+    description: "google|publishers/google/models/gemini-helium"
+    type: http_api
+    api_base: https://localhost:8443
+    endpoint_type: query
+    provider: google
+    model: publishers/google/models/gemini-helium
+    extra_request_params:
+      mode: troubleshooting
+  google-gemini-4-neon:
+    description: "google|publishers/google/models/gemini-4-neon"
+    type: http_api
+    api_base: https://localhost:8443
+    endpoint_type: query
+    provider: google
+    model: publishers/google/models/gemini-4-neon
+    extra_request_params:
+      mode: troubleshooting
+  google-gemini-4-carbon:
+    description: "google|publishers/google/models/gemini-4-carbon"
+    type: http_api
+    api_base: https://localhost:8443
+    endpoint_type: query
+    provider: google
+    model: publishers/google/models/gemini-4-carbon
     extra_request_params:
       mode: troubleshooting
 
